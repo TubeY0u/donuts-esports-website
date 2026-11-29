@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-29T15:01:17.556Z",
+  "lastUpdated": "2026-11-29T23:40:47.093Z",
   "teams": {
     "main": {
       "slug": "main",
@@ -27,25 +27,6 @@
           }
         },
         {
-          "faceitId": "22e784a6-c9b3-4d6f-bef3-c429b5be8887",
-          "nickname": "PureZebra30",
-          "avatar": "https://distribution.faceit-cdn.net/images/e95d33eb-59f6-42ae-83a8-af09d37c30ff.jpeg",
-          "country": "de",
-          "elo": 2131,
-          "level": 10,
-          "faceitUrl": "https://www.faceit.com/de/players/PureZebra30",
-          "stats": {
-            "matches": 935,
-            "wins": 480,
-            "winRate": 51,
-            "kd": 1.08,
-            "kr": null,
-            "adr": null,
-            "hs": 51,
-            "avgKills": 0
-          }
-        },
-        {
           "faceitId": "167bcf48-5474-4f85-adbd-556759535aca",
           "nickname": "dolan-",
           "avatar": "https://distribution.faceit-cdn.net/images/03cfb16b-b07f-40e6-9561-b6c231bbd7e7.jpeg",
@@ -61,25 +42,6 @@
             "kr": null,
             "adr": null,
             "hs": 50,
-            "avgKills": 0
-          }
-        },
-        {
-          "faceitId": "72791ffd-550e-4ea9-8912-008cc0bb475d",
-          "nickname": "_reda",
-          "avatar": "https://distribution.faceit-cdn.net/images/2c36cd3d-69a1-4b1c-a374-5f835d1899d9.jpg",
-          "country": "de",
-          "elo": 1836,
-          "level": 9,
-          "faceitUrl": "https://www.faceit.com/de/players/_reda",
-          "stats": {
-            "matches": 2057,
-            "wins": 1032,
-            "winRate": 50,
-            "kd": 0.94,
-            "kr": null,
-            "adr": null,
-            "hs": 51,
             "avgKills": 0
           }
         },
@@ -103,18 +65,18 @@
           }
         },
         {
-          "faceitId": "824221b9-8639-4e24-a87b-f5b17f66fdcb",
-          "nickname": "svN--",
-          "avatar": "https://distribution.faceit-cdn.net/images/3259f102-7346-40fb-8223-1a6a3f9dc4d8.jpg",
+          "faceitId": "22e784a6-c9b3-4d6f-bef3-c429b5be8887",
+          "nickname": "PureZebra30",
+          "avatar": "https://distribution.faceit-cdn.net/images/e95d33eb-59f6-42ae-83a8-af09d37c30ff.jpeg",
           "country": "de",
-          "elo": 2225,
+          "elo": 2131,
           "level": 10,
-          "faceitUrl": "https://www.faceit.com/de/players/svN--",
+          "faceitUrl": "https://www.faceit.com/de/players/PureZebra30",
           "stats": {
-            "matches": 1445,
-            "wins": 734,
+            "matches": 935,
+            "wins": 480,
             "winRate": 51,
-            "kd": 1.11,
+            "kd": 1.08,
             "kr": null,
             "adr": null,
             "hs": 51,
@@ -126,11 +88,11 @@
           "nickname": "-KaSa-",
           "avatar": "https://distribution.faceit-cdn.net/images/f28bc108-f64f-4f5d-868e-d555e08fe145.jpg",
           "country": "de",
-          "elo": 2260,
+          "elo": 2235,
           "level": 10,
           "faceitUrl": "https://www.faceit.com/de/players/-KaSa-",
           "stats": {
-            "matches": 2756,
+            "matches": 2759,
             "wins": 1388,
             "winRate": 50,
             "kd": 1.05,
@@ -141,15 +103,53 @@
           }
         },
         {
+          "faceitId": "244c5587-9730-4577-9d81-fb070974eda2",
+          "nickname": "TubeYou",
+          "avatar": "https://distribution.faceit-cdn.net/images/523feae3-9ecf-4d10-879d-8fd2d53a045d.jpg",
+          "country": "de",
+          "elo": 2132,
+          "level": 10,
+          "faceitUrl": "https://www.faceit.com/de/players/TubeYou",
+          "stats": {
+            "matches": 1331,
+            "wins": 658,
+            "winRate": 49,
+            "kd": 1.1,
+            "kr": null,
+            "adr": null,
+            "hs": 54,
+            "avgKills": 0
+          }
+        },
+        {
+          "faceitId": "2abff300-14ca-4496-82ea-1cc4ebc1feb3",
+          "nickname": "Zask07",
+          "avatar": "https://distribution.faceit-cdn.net/images/80bb0a6f-dedd-42bd-a5a3-a8baa682b546.jpeg",
+          "country": "de",
+          "elo": 951,
+          "level": 4,
+          "faceitUrl": "https://www.faceit.com/de/players/Zask07",
+          "stats": {
+            "matches": 29,
+            "wins": 15,
+            "winRate": 52,
+            "kd": 0.98,
+            "kr": null,
+            "adr": null,
+            "hs": 44,
+            "avgKills": 0
+          }
+        },
+        {
           "faceitId": "024be859-e215-42dd-a7ed-18f7bbf91b3c",
           "nickname": "hALFY",
           "avatar": "https://distribution.faceit-cdn.net/images/f5e5383f-345a-458a-ad39-1d2d1f3e9c47.jpg",
           "country": "de",
-          "elo": 2721,
+          "elo": 2696,
           "level": 10,
           "faceitUrl": "https://www.faceit.com/de/players/hALFY",
           "stats": {
-            "matches": 4207,
+            "matches": 4210,
             "wins": 2138,
             "winRate": 51,
             "kd": 1.39,
@@ -160,21 +160,40 @@
           }
         },
         {
-          "faceitId": "244c5587-9730-4577-9d81-fb070974eda2",
-          "nickname": "TubeYou",
-          "avatar": "https://distribution.faceit-cdn.net/images/523feae3-9ecf-4d10-879d-8fd2d53a045d.jpg",
+          "faceitId": "72791ffd-550e-4ea9-8912-008cc0bb475d",
+          "nickname": "_reda",
+          "avatar": "https://distribution.faceit-cdn.net/images/2c36cd3d-69a1-4b1c-a374-5f835d1899d9.jpg",
           "country": "de",
-          "elo": 2157,
-          "level": 10,
-          "faceitUrl": "https://www.faceit.com/de/players/TubeYou",
+          "elo": 1836,
+          "level": 9,
+          "faceitUrl": "https://www.faceit.com/de/players/_reda",
           "stats": {
-            "matches": 1328,
-            "wins": 658,
+            "matches": 2057,
+            "wins": 1032,
             "winRate": 50,
-            "kd": 1.1,
+            "kd": 0.94,
             "kr": null,
             "adr": null,
-            "hs": 54,
+            "hs": 51,
+            "avgKills": 0
+          }
+        },
+        {
+          "faceitId": "824221b9-8639-4e24-a87b-f5b17f66fdcb",
+          "nickname": "svN--",
+          "avatar": "https://distribution.faceit-cdn.net/images/3259f102-7346-40fb-8223-1a6a3f9dc4d8.jpg",
+          "country": "de",
+          "elo": 2200,
+          "level": 10,
+          "faceitUrl": "https://www.faceit.com/de/players/svN--",
+          "stats": {
+            "matches": 1448,
+            "wins": 734,
+            "winRate": 51,
+            "kd": 1.11,
+            "kr": null,
+            "adr": null,
+            "hs": 51,
             "avgKills": 0
           }
         },
@@ -183,11 +202,11 @@
           "nickname": "chrizzW",
           "avatar": "https://distribution.faceit-cdn.net/images/df3a7fd1-210f-4503-bac5-aff0ab58cc1c.jpg",
           "country": "de",
-          "elo": 2270,
+          "elo": 2245,
           "level": 10,
           "faceitUrl": "https://www.faceit.com/de/players/chrizzW",
           "stats": {
-            "matches": 4804,
+            "matches": 4807,
             "wins": 2375,
             "winRate": 49,
             "kd": 1.15,
@@ -199,12 +218,6 @@
         }
       ],
       "mapStats": {
-        "mirage": {
-          "label": "Mirage",
-          "played": 8,
-          "wins": 3,
-          "winRate": 38
-        },
         "cache": {
           "label": "Cache",
           "played": 5,
@@ -219,9 +232,15 @@
         },
         "dust2": {
           "label": "Dust2",
-          "played": 11,
+          "played": 12,
           "wins": 3,
-          "winRate": 27
+          "winRate": 25
+        },
+        "overpass": {
+          "label": "Overpass",
+          "played": 2,
+          "wins": 0,
+          "winRate": 0
         },
         "anubis": {
           "label": "Anubis",
@@ -235,17 +254,17 @@
           "wins": 0,
           "winRate": 0
         },
-        "ancient": {
-          "label": "Ancient",
-          "played": 97,
-          "wins": 35,
-          "winRate": 36
-        },
         "nuke": {
           "label": "Nuke",
           "played": 33,
           "wins": 18,
           "winRate": 55
+        },
+        "mirage": {
+          "label": "Mirage",
+          "played": 8,
+          "wins": 3,
+          "winRate": 38
         },
         "aztec": {
           "label": "Aztec",
@@ -253,26 +272,55 @@
           "wins": 0,
           "winRate": 0
         },
-        "overpass": {
-          "label": "Overpass",
-          "played": 2,
-          "wins": 0,
-          "winRate": 0
-        },
-        "awp_case": {
-          "label": "AWP Case",
-          "played": 1,
-          "wins": 0,
-          "winRate": 0
+        "ancient": {
+          "label": "Ancient",
+          "played": 97,
+          "wins": 35,
+          "winRate": 36
         },
         "awp_duel_orange_2": {
           "label": "AWP Duel Orange 2",
           "played": 1,
           "wins": 1,
           "winRate": 100
+        },
+        "awp_case": {
+          "label": "AWP Case",
+          "played": 1,
+          "wins": 0,
+          "winRate": 0
         }
       },
       "faceitMatches": [
+        {
+          "matchId": "1-426149e6-a9e8-4093-abf9-fd6b64e6b3b5",
+          "date": "2026-11-29",
+          "time": "20:11",
+          "opponent": "--PARALYMPICS--",
+          "teamName": "DIEDONUTS",
+          "competition": "Cycle 6 | DACH CS Entry 2026",
+          "result": "loss",
+          "score": "0:2",
+          "status": "FINISHED",
+          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-426149e6-a9e8-4093-abf9-fd6b64e6b3b5",
+          "format": "BO3",
+          "mapScores": [
+            "11:13",
+            "11:13"
+          ]
+        },
+        {
+          "matchId": "1-d0db8e4d-e203-43a6-be95-4c24535f676a",
+          "date": "2026-11-29",
+          "time": "17:48",
+          "opponent": "team_VE1",
+          "teamName": "team_hALFY",
+          "competition": "Europe 5v5 Queue",
+          "result": "loss",
+          "score": "7:13",
+          "status": "FINISHED",
+          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-d0db8e4d-e203-43a6-be95-4c24535f676a"
+        },
         {
           "matchId": "1-2ec7750f-ad4f-49e4-a642-c3db3c69b71b",
           "date": "2026-11-29",
@@ -368,33 +416,54 @@
           "score": "13:11",
           "status": "FINISHED",
           "faceitUrl": "https://www.faceit.com/de/cs2/room/1-811b8c73-1162-4dc6-b19f-5b394ea5acdc"
-        },
-        {
-          "matchId": "1-7c945e5f-1a8d-438b-83e4-a6a3036657fc",
-          "date": "2026-11-28",
-          "time": "17:14",
-          "opponent": "team_valentinjch",
-          "teamName": "team_hALFY",
-          "competition": "Europe 5v5 Queue",
-          "result": "loss",
-          "score": "11:13",
-          "status": "FINISHED",
-          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-7c945e5f-1a8d-438b-83e4-a6a3036657fc"
-        },
-        {
-          "matchId": "1-f4bc2f37-5130-49ef-90c4-1f4ae39c5295",
-          "date": "2026-11-28",
-          "time": "16:24",
-          "opponent": "team_valentinjch",
-          "teamName": "team_chrizzW",
-          "competition": "Europe 5v5 Queue",
-          "result": "win",
-          "score": "13:9",
-          "status": "FINISHED",
-          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-f4bc2f37-5130-49ef-90c4-1f4ae39c5295"
         }
       ],
-      "faceitUpcoming": [],
+      "faceitUpcoming": [
+        {
+          "matchId": "1-625cbdff-3736-4602-979e-cae64ba7e77b",
+          "date": "2026-12-27",
+          "time": "19:00",
+          "opponent": "-30PlusInfo",
+          "competition": "Cycle 6 | DACH CS Entry 2026",
+          "result": "upcoming",
+          "score": null,
+          "status": "SCHEDULED",
+          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-625cbdff-3736-4602-979e-cae64ba7e77b"
+        },
+        {
+          "matchId": "1-6ed418a4-3583-4097-8d4a-e41062fd5ac4",
+          "date": "2026-12-20",
+          "time": "19:00",
+          "opponent": "TobangaNOE",
+          "competition": "Cycle 6 | DACH CS Entry 2026",
+          "result": "upcoming",
+          "score": null,
+          "status": "SCHEDULED",
+          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-6ed418a4-3583-4097-8d4a-e41062fd5ac4"
+        },
+        {
+          "matchId": "1-8cc3ec3e-5779-469d-8c09-17d8f31cbfa8",
+          "date": "2026-12-13",
+          "time": "19:00",
+          "opponent": "ZeroOneClan_HVC",
+          "competition": "Cycle 6 | DACH CS Entry 2026",
+          "result": "upcoming",
+          "score": null,
+          "status": "SCHEDULED",
+          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-8cc3ec3e-5779-469d-8c09-17d8f31cbfa8"
+        },
+        {
+          "matchId": "1-390c2e57-3230-4850-a5d4-01f72ab37a66",
+          "date": "2026-12-06",
+          "time": "19:00",
+          "opponent": "BochumerStecher",
+          "competition": "Cycle 6 | DACH CS Entry 2026",
+          "result": "upcoming",
+          "score": null,
+          "status": "SCHEDULED",
+          "faceitUrl": "https://www.faceit.com/de/cs2/room/1-390c2e57-3230-4850-a5d4-01f72ab37a66"
+        }
+      ],
       "dachcsUpcoming": [],
       "dachcsRecent": [
         {
@@ -492,11 +561,11 @@
       "nickname": "hALFY",
       "avatar": "https://distribution.faceit-cdn.net/images/f5e5383f-345a-458a-ad39-1d2d1f3e9c47.jpg",
       "country": "de",
-      "elo": 2721,
+      "elo": 2696,
       "level": 10,
       "faceitUrl": "https://www.faceit.com/de/players/hALFY",
       "stats": {
-        "matches": 4207,
+        "matches": 4210,
         "wins": 2138,
         "winRate": 51,
         "kd": 1.39,
@@ -513,11 +582,11 @@
       "nickname": "chrizzW",
       "avatar": "https://distribution.faceit-cdn.net/images/df3a7fd1-210f-4503-bac5-aff0ab58cc1c.jpg",
       "country": "de",
-      "elo": 2270,
+      "elo": 2245,
       "level": 10,
       "faceitUrl": "https://www.faceit.com/de/players/chrizzW",
       "stats": {
-        "matches": 4804,
+        "matches": 4807,
         "wins": 2375,
         "winRate": 49,
         "kd": 1.15,
@@ -534,11 +603,11 @@
       "nickname": "-KaSa-",
       "avatar": "https://distribution.faceit-cdn.net/images/f28bc108-f64f-4f5d-868e-d555e08fe145.jpg",
       "country": "de",
-      "elo": 2260,
+      "elo": 2235,
       "level": 10,
       "faceitUrl": "https://www.faceit.com/de/players/-KaSa-",
       "stats": {
-        "matches": 2756,
+        "matches": 2759,
         "wins": 1388,
         "winRate": 50,
         "kd": 1.05,
@@ -576,11 +645,11 @@
       "nickname": "svN--",
       "avatar": "https://distribution.faceit-cdn.net/images/3259f102-7346-40fb-8223-1a6a3f9dc4d8.jpg",
       "country": "de",
-      "elo": 2225,
+      "elo": 2200,
       "level": 10,
       "faceitUrl": "https://www.faceit.com/de/players/svN--",
       "stats": {
-        "matches": 1445,
+        "matches": 1448,
         "wins": 734,
         "winRate": 51,
         "kd": 1.11,
@@ -597,13 +666,13 @@
       "nickname": "TubeYou",
       "avatar": "https://distribution.faceit-cdn.net/images/523feae3-9ecf-4d10-879d-8fd2d53a045d.jpg",
       "country": "de",
-      "elo": 2157,
+      "elo": 2132,
       "level": 10,
       "faceitUrl": "https://www.faceit.com/de/players/TubeYou",
       "stats": {
-        "matches": 1328,
+        "matches": 1331,
         "wins": 658,
-        "winRate": 50,
+        "winRate": 49,
         "kd": 1.1,
         "kr": null,
         "adr": null,
@@ -692,6 +761,27 @@
         "kr": null,
         "adr": null,
         "hs": 51,
+        "avgKills": 0
+      },
+      "team": "Donuts",
+      "teamSlug": "main"
+    },
+    {
+      "faceitId": "2abff300-14ca-4496-82ea-1cc4ebc1feb3",
+      "nickname": "Zask07",
+      "avatar": "https://distribution.faceit-cdn.net/images/80bb0a6f-dedd-42bd-a5a3-a8baa682b546.jpeg",
+      "country": "de",
+      "elo": 951,
+      "level": 4,
+      "faceitUrl": "https://www.faceit.com/de/players/Zask07",
+      "stats": {
+        "matches": 29,
+        "wins": 15,
+        "winRate": 52,
+        "kd": 0.98,
+        "kr": null,
+        "adr": null,
+        "hs": 44,
         "avgKills": 0
       },
       "team": "Donuts",
