@@ -2,11 +2,39 @@
   "_comment": "Highlights-Timeline der Startseite. Neueste Einträge zuerst. tag: dachcs | esea | milestone | founding | win. Der aktuelle Saisonstand wird zusätzlich automatisch aus stats.json davorgesetzt. Hier nur abgeschlossene Sachen eintragen.",
   "entries": [
     {
+      "badge": "C6",
+      "title": "DachCS Entry 2026 · Cycle 6",
+      "text": "Gruppe A · 6. Platz (0W / 5L) · Dreimal 1:2 verloren, knapp daneben ist leider auch vorbei",
+      "tag": "dachcs",
+      "tagLabel": "DachCS"
+    },
+    {
+      "badge": "XMAS",
+      "title": "Christmas Charity 2026",
+      "text": "Zocken für den guten Zweck · 2W / 1L im Turnier und ein Showmatch gegen Muenster Esports (1:2)",
+      "tag": "milestone",
+      "tagLabel": "Charity"
+    },
+    {
       "badge": "NOV 26",
       "title": "Donuts Community · Neustart",
-      "text": "Nxt spielt nicht mehr für uns. Danke für jede Runde! Das Main-Team bleibt und startet in der DACH CS Entry, drumherum bauen wir die Community auf.",
+      "text": "Nxt spielt nicht mehr für uns. Danke für jede Runde! Das Main-Team bleibt, drumherum bauen wir die Community auf.",
       "tag": "milestone",
       "tagLabel": "Meilenstein"
+    },
+    {
+      "badge": "S59",
+      "title": "ESEA Saison 59 · Open10",
+      "text": "Regular Season 7W / 7L · exakt ausgeglichen, wie ein gut glasierter Donut",
+      "tag": "esea",
+      "tagLabel": "ESEA"
+    },
+    {
+      "badge": "S6",
+      "title": "DachCS Masters Saison 6 · Spielklasse 4",
+      "text": "Gruppe F · 5. Platz von 6 (1W / 4L)",
+      "tag": "dachcs",
+      "tagLabel": "DachCS"
     },
     {
       "badge": "DNS",

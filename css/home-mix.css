@@ -258,7 +258,7 @@ html:not(.zoom) .join .portal-after, .join.is-static .portal-after { position: s
 
 /* Matches (Markup aus main.js) */
 .nm-cards { display: grid; border-top: 1px solid var(--line); }
-.nm-cards .nm-card:nth-of-type(n+5) { display: none; }
+.nm-cards .nm-card:nth-of-type(n+7) { display: none; }
 .nm-recent-note { color: var(--muted); font-size: 15px; padding: 14px 0 0; }
 .nm-card { display: grid; grid-template-columns: 170px 1fr auto; align-items: center; gap: 8px 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .nm-card-top { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--muted); }

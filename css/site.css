@@ -576,3 +576,6 @@ h2.section-title { font-size: clamp(40px, 6vw, 84px); }
 .community-faq { padding-bottom: clamp(72px, 10vw, 120px); }
 /* Nur noch ein Roster: Karte über die volle Breite */
 .team-cards:has(> :only-child) { grid-template-columns: 1fr; }
+
+/* Initialen sind nur der Ersatz für fehlende Fotos, sonst scheinen sie hinter den Freistellern durch */
+.tc-face:has(img) > span, .player-photo:has(img) .initials { display: none; }

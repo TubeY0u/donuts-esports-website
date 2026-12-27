@@ -288,9 +288,9 @@ async function renderTeamCards() {
     set('[data-slot="top"]', top ? top.toLocaleString('de-DE') : '—');
 
     const row = ownStanding(t);
-    const recent0 = (t.dachcsRecent || [])[0] || {};
+    const recent0 = t.league || (t.dachcsRecent || [])[0] || {};
     if (row) {
-      set('[data-slot="statusLabel"]', recent0.competition || 'Liga');
+      set('[data-slot="statusLabel"]', (recent0.finished ? 'Zuletzt · ' : '') + (recent0.competition || 'Liga'));
       set('[data-slot="status"]', `${row.pos}. · ${row.wins}W/${row.losses}L`);
     } else {
       set('[data-slot="statusLabel"]', 'Aktuell');
@@ -320,8 +320,9 @@ async function renderTeamPage() {
   if (!t) return;
 
   const row = ownStanding(t);
-  const recent0 = (t.dachcsRecent || [])[0] || {};
+  const recent0 = t.league || (t.dachcsRecent || [])[0] || {};
 
+  setText('tpCompLabel', recent0.finished ? 'Letzte Saison' : 'Wettbewerb');
   setText('tpComp',   recent0.competition || 'Keine Liga-Runde');
   setText('tpDiv',    recent0.division || '—');
   countText('tpPos',    row ? `${row.pos}.` : '—');

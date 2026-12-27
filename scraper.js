@@ -524,7 +524,11 @@ function parseDACHCSMatches(html, teamName, groupMeta) {
     ? `(?:Spielklasse|Spk)\\s+${skNum}\\b[^-]*?${escRe(groupMeta.gruppe).replace(/\s+/g, '\\s+')}`
     : null;
   const litPat = divLabel ? escRe(divLabel).replace(/\s+/g, '\\s+') : null;
-  const divPat = litPat ? `(?:${[litPat, shortPat].filter(Boolean).join('|')})` : '.+?';
+  // Seit Entry Cycle 6 steht die Phase dazwischen: "Cycle 6" + "Gruppe A" → "Cycle 6 · Phase 1 Gruppe A".
+  const phasePat = groupMeta?.spielklasse && groupMeta?.gruppe
+    ? `${escRe(groupMeta.spielklasse).replace(/\s+/g, '\\s+')}\\b[^-]*?${escRe(groupMeta.gruppe).replace(/\s+/g, '\\s+')}`
+    : null;
+  const divPat = litPat ? `(?:${[litPat, phasePat, shortPat].filter(Boolean).join('|')})` : '.+?';
 
   // Twitch-Caster-Links aus dem rohen HTML ziehen
   // Cast-Links zeilenweise aus dem rohen HTML: Jede Match-Zeile beginnt mit
@@ -631,6 +635,31 @@ function parseDACHCSStandings(html) {
   }
   return standings;
 }
+
+// Neueste Gruppe zuerst: Entscheidend ist unser letztes Match darin, bei Gleichstand die höhere ID.
+// Nötig, weil wir in einer Saison in mehreren Gruppen stehen können (Entry 2026: Cycle 3 und Cycle 6).
+function newestGroupFirst(groups) {
+  const last = g => [...g.parsed.upcoming, ...g.parsed.recent].map(m => m.date).sort().at(-1) || '';
+  return [...groups].sort((a, b) => last(b).localeCompare(last(a)) || Number(b.groupId) - Number(a.groupId));
+}
+
+// Runde vorbei? Nichts mehr angesetzt und entweder jeder gegen jeden gespielt oder seit 3 Wochen Ruhe.
+function isLeagueFinished({ standings, teamName, upcoming, lastDate, now = new Date() }) {
+  if (upcoming.length) return false;
+  const own = standings.find(s => isSameTeam(s.team, teamName));
+  if (own && standings.length > 1 && own.played >= standings.length - 1) return true;
+  return !!lastDate && now - new Date(lastDate) > 21 * 86400000;
+}
+
+// Alte Ergebnisse behalten: dachcs.de zeigt nur die letzten 5 Spiele einer Gruppe, FACEIT liefert uns nur 10.
+function keepOld(fresh, old, keyOf, max) {
+  const seen = new Set();
+  return [...fresh, ...old]
+    .filter(m => m.date && !seen.has(keyOf(m)) && seen.add(keyOf(m)))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, max);
+}
+const isPug = m => /queue/i.test(m.competition || '');
 
 // ── Fetch all players for a team (registered + extras) ────────
 async function fetchTeamPlayers(cfg) {
@@ -741,21 +770,31 @@ async function main() {
       console.log('  Scraping DACHCS…');
       const allDachcsTeams = Object.values(TEAMS).map(t => t.dachcsTeam).filter(Boolean);
       const groups = await findTeamDachcsGroups(cfg.dachcsTeam, allDachcsTeams);
-      for (const g of groups) {
-        const parsed = parseDACHCSMatches(g.html, cfg.dachcsTeam, g);
-        dachcsUpcoming.push(...parsed.upcoming);
-        dachcsRecent.push(...parsed.recent);
+      for (const g of groups) g.parsed = parseDACHCSMatches(g.html, cfg.dachcsTeam, g);
+      for (const g of newestGroupFirst(groups)) {
+        dachcsUpcoming.push(...g.parsed.upcoming);
+        dachcsRecent.push(...g.parsed.recent);
         if (!standings.length) {
           standings = parseDACHCSStandings(g.html);
           dachcsUrl = g.url;
           // Beschriftung gehört zur Tabelle, nicht zum letzten Match (das kann aus einer alten Saison stammen)
-          league = { competition: g.saison || null, division: [g.spielklasse, g.gruppe].filter(Boolean).join(' ') || null };
+          league = {
+            competition: g.saison || null,
+            division: [g.spielklasse, g.gruppe].filter(Boolean).join(' ') || null,
+            finished: isLeagueFinished({
+              standings, teamName: cfg.dachcsTeam, upcoming: g.parsed.upcoming,
+              lastDate: g.parsed.recent.map(m => m.date).sort().at(-1),
+            }),
+          };
         }
       }
       // Sortieren: upcoming aufsteigend, recent absteigend
       dachcsUpcoming.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-      dachcsRecent.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      dachcsRecent = keepOld(dachcsRecent, prevTeam.dachcsRecent || [], m => `${m.date}|${m.opponent}`, 30);
     }
+    // Liga und Turniere bleiben, auch wenn danach zehnmal Queue gespielt wurde
+    faceitMatches = keepOld(faceitMatches, (prevTeam.faceitMatches || []).filter(m => !isPug(m)), m => m.matchId, 40)
+      .filter(m => !/^bye$/i.test(m.opponent || '')); // Freilos ist kein Match
 
     // Duplikate: Liga-Matches stehen bei DACHCS UND als FACEIT-Championship-Match.
     // DACHCS-Eintrag gewinnt (Cast-Info etc.), FACEIT-Zwilling fliegt raus.
@@ -814,4 +853,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch(err => {
   process.exit(1);
 });
 
-export { parseDACHCSMatches };
+export { parseDACHCSMatches, newestGroupFirst, isLeagueFinished, keepOld };

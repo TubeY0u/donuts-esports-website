@@ -33,7 +33,6 @@ function fmtDate(iso) {
 
 function empty(text = 'Keine Daten verfügbar') {
   return `<div class="matches-empty">
-    <div class="matches-empty-icon">📋</div>
     <div>${text}</div>
   </div>`;
 }
@@ -107,7 +106,7 @@ function renderResultRow(m, teamSlug, source = 'dachcs') {
 }
 
 // ── Render standings table ────────────────────────────────────
-function renderStandings(standings, teamSlug) {
+function renderStandings(standings, teamSlug, league = {}) {
   if (!standings || !standings.length) return '';
   const meta = TEAM_META[teamSlug] || {};
   const rows = standings.map(s => {
@@ -127,7 +126,8 @@ function renderStandings(standings, teamSlug) {
   return `
     <section class="matches-section">
       <div class="matches-section-header">
-        <h2>Tabelle <span class="team-chip">${escH(meta.label)}</span></h2>
+        <h2>${league.finished ? 'Abschlusstabelle' : 'Tabelle'} <span class="team-chip">${escH(meta.label)}</span></h2>
+        <span class="matches-count">${escH([league.competition, league.division].filter(Boolean).join(' · '))}</span>
       </div>
       <div class="standings-wrap">
         <table class="standings-table">
@@ -178,7 +178,7 @@ function renderAll() {
 
     // Standings
     if ((t.standings || []).length) {
-      standingsSections += renderStandings(t.standings, slug);
+      standingsSections += renderStandings(t.standings, slug, t.league || {});
     }
   }
 
@@ -188,10 +188,14 @@ function renderAll() {
   const nearDate = (a, b) => Math.abs(new Date(a) - new Date(b)) <= 2 * 86400000;
   const dachcsRecentKeys = allRecent
     .filter(m => m._src === 'dachcs')
-    .map(m => ({ o: normName(m.opponent), d: m.date, s: m._slug }));
+    .map(m => ({ o: normName(m.opponent), d: m.date, s: m._slug, r: m.score }));
+  // Teams heißen auf FACEIT oft anders ("TobangaNOE" / "TOBANGANÖ"): gleiches Liga-Ergebnis am selben Tag zählt auch
+  const isTwin = (k, m) => k.s === m._slug && (
+    (k.o === normName(m.opponent) && nearDate(k.d, m.date)) ||
+    (/dach cs/i.test(m.competition || '') && k.d === m.date && k.r === m.score));
   allRecent = allRecent.filter(m =>
     m._src !== 'faceit' ||
-    !dachcsRecentKeys.some(k => k.s === m._slug && k.o === normName(m.opponent) && nearDate(k.d, m.date))
+    !dachcsRecentKeys.some(k => isTwin(k, m))
   );
 
   // Wettbewerbsfilter: standardmaessig nur Liga und Turnier

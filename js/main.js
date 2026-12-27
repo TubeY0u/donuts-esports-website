@@ -335,7 +335,7 @@
   }
 
   // Letzte Liga-Ergebnisse — der Fallback, damit die Sektion nie leer wirkt.
-  // Bewusst nur DACHCS: FACEIT-Pugs aus der Europe-Queue sind kein Org-Ergebnis.
+  // DACHCS plus ESEA und Turniere von FACEIT. Pugs aus der Queue sind kein Org-Ergebnis.
   async function fetchRecentResults() {
     const out  = [];
     const data = await getStats();
@@ -351,6 +351,20 @@
           score:    m.score || '',
           result:   m.result || '',
           url:      m.dachcsUrl || '',
+        });
+      });
+      // DACH-CS-Spiele stehen auf FACEIT nochmal, die kommen schon oben
+      (t.faceitMatches || []).filter(m => m.date && m.competition && !/queue|dach cs/i.test(m.competition)).forEach(m => {
+        out.push({
+          roster:   SHORT_LABELS[slug] || t.label || slug,
+          teamName: t.label || 'Donuts',
+          opponent: m.opponent || '?',
+          league:   m.competition,
+          date:     m.date,
+          score:    m.score || '',
+          result:   m.result || '',
+          url:      m.faceitUrl || '',
+          source:   'FACEIT',
         });
       });
     }
@@ -375,7 +389,7 @@
     setMatchesEyebrow(list && list.length ? 'Letzte Ergebnisse' : 'Nächste Matches');
     if (!list || !list.length) { renderNoMatch(container); return; }
 
-    const cards = list.slice(0, 3).map(m => {
+    const cards = list.slice(0, 5).map(m => {
       const d = new Date(m.date + 'T12:00:00');
       const dateStr = isNaN(d) ? m.date : d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
       const won = m.result === 'win';
@@ -398,7 +412,7 @@
         </div>
         <div class="nm-card-bottom">
           <div class="nm-datetime"><strong>${esc(dateStr)}</strong> · ${won ? 'Sieg' : 'Niederlage'}</div>
-          ${m.url ? `<a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener" class="nm-dachcs-link">DACHCS <span class="nm-arrow">→</span></a>` : ''}
+          ${m.url ? `<a href="${esc(safeUrl(m.url))}" target="_blank" rel="noopener" class="nm-dachcs-link">${m.source || 'DACHCS'} <span class="nm-arrow">→</span></a>` : ''}
         </div>
       </div>`;
     }).join('');
@@ -512,12 +526,11 @@
     const data = await getStats();
     if (!data) return;
 
-    let competition = '';
-    for (const t of Object.values(data.teams || {})) {
-      const m = t.league || (t.dachcsUpcoming || [])[0] || (t.dachcsRecent || [])[0];
-      if (m && m.competition) { competition = m.competition; break; }
-    }
-    if (elComp && competition) elComp.textContent = competition;
+    const main = (data.teams || {}).main || {};
+    const league = main.league || (main.dachcsUpcoming || [])[0] || (main.dachcsRecent || [])[0] || {};
+    if (elComp && league.competition) elComp.textContent = league.competition;
+    const elLabel = document.getElementById('tkLabel');
+    if (elLabel) elLabel.textContent = league.finished ? 'Zuletzt gespielt' : 'Gerade läuft';
 
     const standingText = (t) => {
       const row = ownRow(t);
@@ -612,7 +625,7 @@
     for (const slug of ['main']) {
       const t = (data && data.teams) ? data.teams[slug] : null;
       const row = ownRow(t);
-      if (!row) continue;
+      if (!row || (t.league && t.league.finished)) continue; // fertige Saisons stehen in history.json
       const recent = t.league || (t.dachcsRecent || [])[0] || {};
       const comp = recent.competition || 'Liga';
       const div  = recent.division || '';
