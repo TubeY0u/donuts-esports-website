@@ -49,6 +49,8 @@ const TEAMS = {
     dachcsTeam:  'DIEDONUTS',
     // Extra nicknames not registered on the FACEIT team (standins etc.)
     extra:       ['dolan-', 'Ibrakadabra', '_reda'],
+    // Bei FACEIT im Team, aber nicht auf der Seite
+    exclude:     ['PureZebra30', 'R_Luckshot'],
   },
 };
 
