@@ -30,7 +30,7 @@ GitHub Pages baut die Seite anschließend automatisch neu (dauert ein bis zwei M
 | Workflow | Wann | Was |
 |---|---|---|
 | `update-stats.yml` | täglich 06:00 + 18:00 UTC | Statistiken und YouTube-Metadaten |
-| `update-twitch-token.yml` (historischer Dateiname) | ungefähr alle 15 Minuten | öffentlicher Twitch-Status, keine Tokens |
+| `update-twitch-token.yml` (historischer Dateiname) | nur manuell | Ersatzdatei für den Twitch-Status, keine Tokens; live kommt er vom Cloudflare-Worker |
 
 Beide committen ausschließlich öffentliche Daten und fordern anschließend einen Pages-Build an. Twitch-Status kann wegen Scheduling und Cache verzögert erscheinen; veraltete Daten werden als unbekannt angezeigt.
 

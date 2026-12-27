@@ -1,13 +1,6 @@
 name: Update public Twitch status
+# Nur noch manuell: Den Live-Status liefert der Cloudflare-Worker (worker/leaderboard.js, GET /twitch).
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/update-twitch-token.yml'
-      - 'scripts/update-twitch.mjs'
-      - 'scripts/request-pages-build.mjs'
-  schedule:
-    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 permissions:
   contents: read

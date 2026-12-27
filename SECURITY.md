@@ -12,7 +12,7 @@ Die Secrets `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET` und `FACEIT_API_KEY` geh�
 
 Alle elf HTML-Seiten besitzen eine Content Security Policy. Ausführbares Inline-JavaScript und Inline-Eventhandler sind entfernt. Dynamische Texte werden HTML-escaped; dynamische Linkziele werden zusätzlich auf zulässige URL-Protokolle und fehlende Zugangsdaten geprüft. JSON-Daten bleiben grundsätzlich nicht vertrauenswürdig.
 
-Öffentliche CORS-Relays sind entfernt. FACEIT wird bei Bedarf direkt angefragt, DACHCS und YouTube werden serverseitig für öffentliche JSON-Dateien gesammelt. Bei ausgefallenen Datenquellen bleiben vorhandene Daten bestehen. Twitch-Status älter als 45 Minuten wird als unbekannt angezeigt. Der Status wird ungefähr alle 15 Minuten aktualisiert; GitHub-Scheduling und Pages-Caches können weitere Verzögerung verursachen.
+Öffentliche CORS-Relays sind entfernt. FACEIT wird bei Bedarf direkt angefragt, DACHCS und YouTube werden serverseitig für öffentliche JSON-Dateien gesammelt. Bei ausgefallenen Datenquellen bleiben vorhandene Daten bestehen. Twitch-Status älter als 45 Minuten wird als unbekannt angezeigt. Der Status kommt vom Cloudflare-Worker (`GET /twitch`, 2 Minuten Cache); der GitHub-Workflow läuft nur noch manuell.
 
 ## Hosting und Repository
 
