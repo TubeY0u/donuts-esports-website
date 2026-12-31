@@ -1,8 +1,10 @@
 // Clutch-Check Rangliste und Twitch-Live-Status. Cloudflare Worker, KV-Binding "SCORES",
-// Secrets "ADMIN_KEY", "TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET".
+// Secrets "ADMIN_KEY", "CS2_KEY", "TWITCH_CLIENT_ID", "TWITCH_CLIENT_SECRET".
 // GET    /twitch                                 -> {updatedAt, data: [{user_login, viewer_count}]}
 // GET    /scores?mode=classic                    -> Top 10 [{name, level}]
 // POST   /scores {mode, name, level, ms}         -> trägt ein (beste Runde pro Name zählt)
+// GET    /cs2                                    -> Top 10 vom CS2-Server {updatedAt, list: [{name, points, kills, deaths, duels}]}
+// PUT    /cs2 [...]  (Authorization: Bearer CS2_KEY) -> ersetzt die Liste, schickt nur der CS2-Server
 // DELETE /scores?mode=classic&name=X  (Authorization: Bearer ADMIN_KEY) -> Eintrag löschen
 const ORIGIN = 'https://donuts-esports.de';
 const MODES = ['classic', 'smoke', 'flash', 'wobble', 'donut'];
@@ -25,14 +27,31 @@ const json = (data, status = 200) => new Response(data === null ? null : JSON.st
 const load = async (env, mode) => JSON.parse(await env.SCORES.get('top:' + mode) || '[]');
 const save = (env, mode, list) => env.SCORES.put('top:' + mode, JSON.stringify(list));
 
+const isBad = name => {
+  const flat = name.toLowerCase().replace(/[01345]/g, d => 'oieas'[[0,1,3,4,5].indexOf(+d)]).replace(/[^a-zäöüß]/g, '');
+  return BAD.some(w => flat.includes(w));
+};
+
+// Liste vom CS2-Server: nur bekannte Felder, saubere Zahlen. Steam-Namen sind frei wählbar, also auch hier filtern.
+export function cleanCs2(body) {
+  if (!Array.isArray(body) || body.length > 10) return null;
+  const num = n => Number.isSafeInteger(n) && n >= 0;
+  const list = [];
+  for (const e of body) {
+    if (!e || typeof e.name !== 'string' || ![e.points, e.kills, e.deaths, e.duels].every(num)) return null;
+    const name = [...e.name.replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, 32).join('') || 'Unbekannt';
+    list.push({ name: isBad(name) ? 'Name ausgeblendet' : name, points: e.points, kills: e.kills, deaths: e.deaths, duels: e.duels });
+  }
+  return list.sort((a, b) => b.points - a.points);
+}
+
 export function validate(body) {
   if (!body || typeof body !== 'object') return 'Ungültige Daten.';
   const { mode, level, ms } = body;
   const name = typeof body.name === 'string' ? body.name.trim().replace(/\s+/g, ' ') : '';
   if (!MODES.includes(mode)) return 'Unbekannter Modus.';
   if (!NAME_RE.test(name)) return 'Name: 2 bis 16 Zeichen, nur Buchstaben, Zahlen, Leerzeichen, _ . -';
-  const flat = name.toLowerCase().replace(/[01345]/g, d => 'oieas'[[0,1,3,4,5].indexOf(+d)]).replace(/[^a-zäöüß]/g, '');
-  if (BAD.some(w => flat.includes(w))) return 'Such dir bitte einen anderen Namen aus.';
+  if (isBad(name)) return 'Such dir bitte einen anderen Namen aus.';
   if (!Number.isInteger(level) || level < 2 || level > MAX_LEVEL) return 'Ungültiges Level.';
   if (!Number.isFinite(ms) || ms < (level - 1) * MIN_MS_PER_LEVEL) return 'Das war zu schnell, um echt zu sein.';
   return { mode, name, level };
@@ -103,6 +122,20 @@ export default {
       }
       if (cache) ctx?.waitUntil(cache.put(key, res.clone()));
       return res;
+    }
+
+    if (url.pathname === '/cs2') {
+      if (req.method === 'GET') {
+        const res = json(JSON.parse(await env.SCORES.get('cs2') || '{"updatedAt":null,"list":[]}'));
+        res.headers.set('cache-control', 'public, max-age=60');
+        return res;
+      }
+      if (req.method !== 'PUT') return json({ error: 'Methode nicht erlaubt.' }, 405);
+      if (!env.CS2_KEY || req.headers.get('authorization') !== 'Bearer ' + env.CS2_KEY) return json({ error: 'Nicht erlaubt.' }, 401);
+      const list = cleanCs2(await req.json().catch(() => null));
+      if (!list) return json({ error: 'Ungültige Daten.' }, 400);
+      await env.SCORES.put('cs2', JSON.stringify({ updatedAt: new Date().toISOString(), list }));
+      return json({ ok: true });
     }
 
     if (url.pathname !== '/scores') return json({ error: 'Nicht gefunden.' }, 404);

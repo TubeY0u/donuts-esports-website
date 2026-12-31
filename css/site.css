@@ -579,3 +579,7 @@ h2.section-title { font-size: clamp(40px, 6vw, 84px); }
 
 /* Initialen sind nur der Ersatz für fehlende Fotos, sonst scheinen sie hinter den Freistellern durch */
 .tc-face:has(img) > span, .player-photo:has(img) .initials { display: none; }
+
+.cs2-lead { max-width: 62ch; margin-bottom: 20px; color: var(--muted); }
+.cs2-table .cs2-name { max-width: 0; width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 560px) { .cs2-table .cs2-extra { display: none; } }

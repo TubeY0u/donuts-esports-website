@@ -91,3 +91,20 @@ test('CORS preflight answers 204 without body', async () => {
   assert.equal(res.status, 204);
   assert.equal(res.headers.get('access-control-allow-origin'), 'https://donuts-esports.de');
 });
+
+test('CS2 ranking: only the server may write, public fields only, names cleaned', async () => {
+  const e = { ...env(), CS2_KEY: 'cs2-secret' };
+  const row = { name: 'TubeYou', points: 12, kills: 5, deaths: 2, duels: 1 };
+  const put = (body, key = 'cs2-secret', en = e) => worker.fetch(new Request('https://w/cs2', { method: 'PUT', body: JSON.stringify(body), headers: { authorization: 'Bearer ' + key } }), en);
+  const get = async () => (await worker.fetch(new Request('https://w/cs2'), e)).json();
+  assert.deepEqual(await get(), { updatedAt: null, list: [] });
+  assert.equal((await put([row], 'wrong')).status, 401);
+  assert.equal((await put([row], 'undefined', env())).status, 401); // ohne Secret ist Schreiben zu
+  for (const bad of [null, {}, [null], [{ ...row, points: -1 }], [{ ...row, kills: '5' }], Array(11).fill(row)]) assert.equal((await put(bad)).status, 400);
+  assert.deepEqual((await get()).list, []);
+  assert.equal((await put([row, { ...row, name: 'H1tler', points: 50, steamId: '7656' }, { ...row, name: ' a\n\u202Eb ', points: 1 }])).status, 200);
+  const { list, updatedAt } = await get();
+  assert.ok(updatedAt);
+  assert.deepEqual(list.map(x => x.name), ['Name ausgeblendet', 'TubeYou', 'a b']);
+  assert.ok(!JSON.stringify(list).includes('7656'));
+});
